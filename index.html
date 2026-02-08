@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Sila</title>
+    <style>
+        :root {
+            --deep-space: #0b0d17;
+            --gold: #f9d71c;
+            --soft-purple: #2d1b4e;
+            --white: #ffffff;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            font-family: 'Georgia', serif;
+            background: var(--deep-space);
+            color: var(--white);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Celestial Background */
+        .night-sky {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite;
+        }
+
+        .mini-moon {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            box-shadow: 4px 2px 0 0 var(--gold);
+            opacity: 0.6;
+            transform: rotate(-20deg);
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Glass Card Container */
+        .container {
+            width: 85%;
+            max-width: 380px;
+            height: 70vh;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+            box-sizing: border-box;
+            transition: all 0.8s ease-in-out;
+            opacity: 0;
+            transform: scale(0.9);
+            pointer-events: none;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        h1 { font-size: 1.8rem; letter-spacing: 2px; color: var(--gold); margin-bottom: 15px; }
+        p { font-size: 1.05rem; line-height: 1.6; font-weight: 300; opacity: 0.9; }
+
+        .btn {
+            margin-top: 30px;
+            padding: 12px 30px;
+            background: transparent;
+            border: 1px solid var(--gold);
+            border-radius: 2px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:active { background: var(--gold); color: black; }
+
+        /* Black Cat Silhouette */
+        .cat-container {
+            width: 100px;
+            height: 100px;
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .cat-body {
+            width: 60px;
+            height: 40px;
+            background: #000;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute;
+            bottom: 10px;
+            left: 20px;
+        }
+        .cat-head {
+            width: 35px;
+            height: 30px;
+            background: #000;
+            border-radius: 50%;
+            position: absolute;
+            top: 25px;
+            left: 15px;
+        }
+        .ear {
+            width: 0; height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 12px solid #000;
+            position: absolute;
+        }
+        .ear.l { top: 15px; left: 15px; transform: rotate(-15deg); }
+        .ear.r { top: 15px; left: 35px; transform: rotate(15deg); }
+        .tail {
+            width: 30px; height: 30px;
+            border: 6px solid #000;
+            border-color: transparent transparent #000 #000;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 15px; right: 5px;
+            transform: rotate(-20deg);
+        }
+
+        .turkish-sub {
+            font-size: 0.85rem;
+            color: var(--gold);
+            margin-top: 15px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="night-sky" id="sky"></div>
+
+    <div class="container">
+        <div class="slide active" id="slide1">
+            <h1 style="font-size: 1.4rem;">TO MY BRAVE SILA</h1>
+            <p>At 21, you carry the world with such grace. Your courage is quiet but powerful—it is the light that guides me through everything.</p>
+            <span class="turkish-sub">Senin cesaretine hayranım.</span>
+            <button class="btn" onclick="nextSlide(2)">Begin the journey</button>
+        </div>
+
+        <div class="slide" id="slide2">
+            <h1>STARS & MOONS</h1>
+            <p>I looked at the sky and realized: the stars are jealous of your sparkle, and the moon only shines because it's trying to reflect you.</p>
+            <span class="turkish-sub">Gökyüzü bile seni kıskanıyor.</span>
+            <button class="btn" onclick="nextSlide(3)">Continue</button>
+        </div>
+
+        <div class="slide" id="slide3">
+            <div class="cat-container">
+                <div class="ear l"></div><div class="ear r"></div>
+                <div class="cat-head"></div>
+                <div class="cat-body"></div>
+                <div class="tail"></div>
+            </div>
+            <h1>İYİ Kİ DOĞDUN</h1>
+            <p>Happy 21st Birthday, Sila! May your year be as sleek, mysterious, and beautiful as the cat you love.</p>
+            <span class="turkish-sub">Seni çok seviyorum minnoşum!</span>
+            <button class="btn" onclick="nextSlide(4)">One last thing</button>
+        </div>
+
+        <div class="slide" id="slide4">
+            <h1 style="color: #ff4d4d;">SENİ SEVİYORUM</h1>
+            <p>You are my home, my peace, and my <b>Ruh İkizim</b> (Soulmate). I don't just love you; I belong with you, Sila. Always.</p>
+            <p style="font-size: 1.4rem; margin-top: 20px;">Forever Yours. ❤️</p>
+            <button class="btn" onclick="nextSlide(1)">Replay Our Love</button>
+        </div>
+    </div>
+
+    <script>
+        function nextSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(s => s.classList.remove('active'));
+            document.getElementById('slide' + n).classList.add('active');
+        }
+
+        function initSky() {
+            const sky = document.getElementById('sky');
+            // Create Stars
+            for (let i = 0; i < 80; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 3 + 'px';
+                star.style.width = size;
+                star.style.height = size;
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+                sky.appendChild(star);
+            }
+            // Create Mini Moons
+            for (let i = 0; i < 6; i++) {
+                const moon = document.createElement('div');
+                moon.className = 'mini-moon';
+                moon.style.top = Math.random() * 90 + 'vh';
+                moon.style.left = Math.random() * 90 + 'vw';
+                moon.style.transform = `rotate(${Math.random() * 360}deg) scale(${Math.random() * 0.5 + 0.5})`;
+                sky.appendChild(moon);
+            }
+        }
+        initSky();
+    </script>
+</body>
+</html>
